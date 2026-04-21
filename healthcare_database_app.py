@@ -15,7 +15,6 @@ DB_FILE = "healthcare_system.db"
 
 # -----------------------------
 # STYLING
-# -----------------------------
 st.markdown("""
 <style>
 .main-header {
@@ -30,10 +29,12 @@ st.markdown("""
     font-size: 34px;
     font-weight: 800;
     margin-bottom: 6px;
+    color: white !important;
 }
 .sub-title {
     font-size: 15px;
     opacity: 0.95;
+    color: white !important;
 }
 .section-card {
     background: linear-gradient(180deg, #ffffff, #f8fafc);
@@ -42,6 +43,7 @@ st.markdown("""
     border: 1px solid #e2e8f0;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     margin-bottom: 16px;
+    color: #111827 !important;
 }
 .metric-card {
     background: linear-gradient(135deg, #ecfeff, #eff6ff);
@@ -49,34 +51,61 @@ st.markdown("""
     border-radius: 16px;
     border-left: 6px solid #06b6d4;
     box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    color: #111827 !important;
 }
 .high-risk {
     background: linear-gradient(135deg, #fef2f2, #fff7ed);
     border-left: 8px solid #dc2626;
     padding: 18px;
     border-radius: 16px;
+    color: #111827 !important;
 }
 .medium-risk {
     background: linear-gradient(135deg, #fffbeb, #fff7ed);
     border-left: 8px solid #f59e0b;
     padding: 18px;
     border-radius: 16px;
+    color: #111827 !important;
 }
 .low-risk {
     background: linear-gradient(135deg, #f0fdf4, #ecfeff);
     border-left: 8px solid #16a34a;
     padding: 18px;
     border-radius: 16px;
+    color: #111827 !important;
 }
 .footer-note {
     text-align: center;
-    color: #475569;
+    color: #475569 !important;
     font-size: 14px;
     margin-top: 16px;
 }
 .small-note {
-    color: #475569;
+    color: #475569 !important;
     font-size: 13px;
+}
+
+/* Force dark text inside all light cards */
+.metric-card,
+.metric-card *,
+.section-card,
+.section-card *,
+.high-risk,
+.high-risk *,
+.medium-risk,
+.medium-risk *,
+.low-risk,
+.low-risk * {
+    color: #111827 !important;
+}
+
+/* Streamlit metric widget text */
+div[data-testid="stMetricValue"] {
+    color: #111827 !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #111827 !important;
 }
 </style>
 """, unsafe_allow_html=True)
